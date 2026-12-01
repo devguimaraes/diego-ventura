@@ -1,8 +1,10 @@
 ---
 import { clinica, contact } from '../data/site.json';
+
+const [featured, ...secondary] = clinica.consultorio.photos;
 ---
 
-<section class="py-section-gap bg-surface-container-low overflow-hidden">
+<section id="clinica" class="py-section-gap bg-surface-container-low overflow-hidden">
   <div class="container-main">
     <div class="text-center mb-16">
       <h2 class="font-manrope text-headline-lg text-foreground mb-4">{clinica.title}</h2>
@@ -16,7 +18,14 @@ import { clinica, contact } from '../data/site.json';
       </h3>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
         <div class="aspect-[4/3] overflow-hidden rounded-lg shadow-xl">
-          <img src="/images/clinica-entrada.jpg" alt="Fachada da Clínica Ventura em Pilares" class="w-full h-full object-cover" width="600" height="450" />
+          <img
+            src="/images/clinica-entrada.jpg"
+            alt="Fachada da Clínica Ventura em Pilares"
+            class="w-full h-full object-cover"
+            loading="lazy"
+            width="600"
+            height="450"
+          />
         </div>
         <div class="space-y-6">
           <p class="text-on-surface-variant/80 font-manrope text-body-lg leading-relaxed">
@@ -33,25 +42,284 @@ import { clinica, contact } from '../data/site.json';
       </div>
     </div>
 
-    <!-- O Consultório -->
-    <div>
-      <h3 class="font-manrope text-headline-md text-primary mb-8 flex items-center gap-3">
-        <span class="material-symbols-outlined">stethoscope</span> {clinica.consultorio.title}
-      </h3>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="aspect-[3/4] overflow-hidden rounded-lg shadow-lg group">
-          <img src="/images/atendimento-paciente.jpg" alt="Atendimento na Clínica Ventura com o nutricionista Dhiego Ventura" class="img-hover-zoom w-full h-full object-cover" width="400" height="533" />
+    <!-- O Consultório: Editorial Bento -->
+    <div data-clinica-bento>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h3 class="font-manrope text-headline-md text-primary flex items-center gap-3">
+            <span class="material-symbols-outlined">stethoscope</span>
+            {clinica.consultorio.title}
+          </h3>
+          <p class="text-on-surface-variant/75 font-manrope text-body-md mt-2 max-w-2xl">
+            {clinica.consultorio.description}
+          </p>
         </div>
-        <div class="aspect-[3/4] overflow-hidden rounded-lg shadow-lg group">
-          <img src="/images/atendimento-avaliacao.jpg" alt="Avaliação de composição corporal na Clínica Ventura" class="img-hover-zoom w-full h-full object-cover" width="400" height="533" />
-        </div>
-        <div class="aspect-[3/4] overflow-hidden rounded-lg shadow-lg group">
-          <img src="/images/antes-e-depois.jpg" alt="Resultado antes e depois de acompanhamento nutricional" class="img-hover-zoom w-full h-full object-cover" width="400" height="533" />
+        <span class="inline-flex items-center gap-1.5 text-label-sm uppercase tracking-wider text-on-surface-variant/60 shrink-0">
+          <span class="material-symbols-outlined text-[16px] text-primary">zoom_in</span>
+          {clinica.consultorio.zoomHint}
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+        <!-- Featured Spotlight Card (7 cols) -->
+        <button
+          type="button"
+          data-bento-open="0"
+          data-animate="card"
+          class="clinica-bento-card lg:col-span-7 group relative flex flex-col text-left overflow-hidden rounded-[2rem] bg-surface-container border border-primary/25 shadow-luxury focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-[border-color,transform] duration-200 active:scale-[0.99]"
+          aria-label={`Ampliar foto: ${featured.title}`}
+        >
+          <div class="relative w-full aspect-[1024/966] bg-surface-container-lowest overflow-hidden">
+            <img
+              src={featured.src}
+              alt={featured.alt}
+              width={featured.width}
+              height={featured.height}
+              loading="lazy"
+              class="clinica-bento-img w-full h-full object-contain"
+            />
+          </div>
+
+          <div class="p-6 md:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-surface-container border-t border-white/5 flex-1">
+            <div class="space-y-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/15 border border-secondary/25 text-secondary text-label-sm font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                {featured.tag}
+              </span>
+              <p class="font-manrope text-headline-md text-foreground leading-snug">
+                {featured.title}
+              </p>
+              <p class="font-manrope text-body-md text-on-surface-variant/75 max-w-xl">
+                {featured.caption}
+              </p>
+            </div>
+            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-3 shrink-0">
+              <span class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-primary/15 border border-primary/30 text-primary font-manrope font-bold text-label-md">
+                {featured.metric}
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-label-sm text-on-surface-variant/70 clinica-bento-expand">
+                <span class="material-symbols-outlined text-[18px]">open_in_full</span>
+                {clinica.consultorio.expandLabel}
+              </span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Right Mosaic (5 cols): 2 top portraits + 1 wide bottom result card -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-5 lg:gap-6">
+          {secondary.map((photo, idx) => {
+            const realIndex = idx + 1;
+            const isWideBottom = idx === 2;
+            return (
+              <button
+                type="button"
+                data-bento-open={realIndex}
+                data-animate="card"
+                data-animate-delay={String(idx + 1)}
+                class:list={[
+                  'clinica-bento-card group relative overflow-hidden rounded-[2rem] bg-surface-container-lowest border border-white/10 shadow-luxury text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-[border-color,transform] duration-200 active:scale-[0.98]',
+                  isWideBottom ? 'col-span-2 aspect-[4/3] lg:aspect-auto lg:min-h-[290px]' : 'col-span-1 aspect-[3/4]',
+                ]}
+                aria-label={`Ampliar foto: ${photo.title}`}
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                  class="clinica-bento-img w-full h-full object-cover"
+                  style={`object-position: ${photo.objectPosition ?? 'center'};`}
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-surface-container-lowest/20 to-transparent pointer-events-none"></div>
+
+                <div class="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center px-2.5 sm:px-3 py-1 rounded-full bg-surface-container-lowest/80 backdrop-blur-md border border-white/10 text-secondary text-label-sm font-semibold truncate">
+                    {photo.tag}
+                  </span>
+
+                  <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-surface-container-lowest/75 backdrop-blur-md border border-white/10 text-foreground/90 shrink-0 clinica-bento-expand">
+                    <span class="material-symbols-outlined text-[18px]">open_in_full</span>
+                  </span>
+                </div>
+
+                <div class="absolute inset-x-0 bottom-0 p-4 md:p-5">
+                  <p class="font-manrope font-semibold text-body-md text-foreground leading-snug">
+                    {photo.title}
+                  </p>
+                  {isWideBottom && (
+                    <p class="font-manrope text-label-md text-on-surface-variant/75 mt-1 line-clamp-2">
+                      {photo.caption}
+                    </p>
+                  )}
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
-      <p class="text-center text-on-surface-variant/60 font-manrope text-body-md mt-8 max-w-2xl mx-auto">
-        {clinica.consultorio.description}
-      </p>
+
+      <!-- Native accessible lightbox dialog -->
+      <dialog
+        data-bento-dialog
+        class="clinica-bento-dialog backdrop:bg-surface-container-lowest/85 backdrop:backdrop-blur-md bg-transparent p-0 m-auto max-w-4xl w-[calc(100%-2rem)] overflow-visible"
+        aria-label="Visualização ampliada da galeria"
+      >
+        <div class="relative rounded-[2rem] bg-surface-container border border-primary/25 shadow-2xl overflow-hidden">
+          <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+            <div class="flex items-center gap-3 min-w-0">
+              <span data-dialog-tag class="inline-flex items-center px-3 py-1 rounded-full bg-secondary/15 text-secondary text-label-sm font-semibold shrink-0"></span>
+              <p data-dialog-title class="font-manrope font-semibold text-body-md text-foreground truncate"></p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span data-dialog-counter class="font-manrope text-label-sm text-on-surface-variant/65 tabular-nums mr-2"></span>
+              <button
+                type="button"
+                data-dialog-close
+                class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high hover:bg-surface-bright text-foreground transition-colors active:scale-95"
+                aria-label="Fechar visualização ampliada"
+              >
+                <span class="material-symbols-outlined text-[20px]">close</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="relative bg-surface-container-lowest flex items-center justify-center p-4 sm:p-6 min-h-[320px] max-h-[70vh]">
+            <img
+              data-dialog-img
+              src=""
+              alt=""
+              class="max-h-[62vh] w-auto max-w-full object-contain rounded-xl"
+            />
+
+            <button
+              type="button"
+              data-dialog-prev
+              class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container/90 border border-white/15 text-foreground hover:border-primary/50 hover:text-primary transition-[border-color,color,transform] duration-150 active:scale-95"
+              aria-label="Foto anterior"
+            >
+              <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+
+            <button
+              type="button"
+              data-dialog-next
+              class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container/90 border border-white/15 text-foreground hover:border-primary/50 hover:text-primary transition-[border-color,color,transform] duration-150 active:scale-95"
+              aria-label="Próxima foto"
+            >
+              <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+          </div>
+
+          <div class="px-6 py-4 bg-surface-container border-t border-white/5">
+            <p data-dialog-caption class="font-manrope text-body-md text-on-surface-variant/80"></p>
+          </div>
+        </div>
+      </dialog>
     </div>
   </div>
 </section>
+
+<style>
+  .clinica-bento-img {
+    transition: transform 280ms var(--ease-out);
+  }
+
+  .clinica-bento-expand {
+    transition: transform 200ms var(--ease-out), color 150ms ease-out, border-color 150ms ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .clinica-bento-card:hover {
+      border-color: rgba(230, 195, 100, 0.45);
+    }
+    .clinica-bento-card:hover .clinica-bento-img {
+      transform: scale(1.03);
+    }
+    .clinica-bento-card:hover .clinica-bento-expand {
+      transform: scale(1.04);
+      color: #e6c364;
+      border-color: rgba(230, 195, 100, 0.45);
+    }
+  }
+
+  .clinica-bento-dialog[open] {
+    animation: clinica-dialog-in 200ms var(--ease-out) both;
+  }
+
+  @keyframes clinica-dialog-in {
+    from {
+      opacity: 0;
+      transform: scale(0.97) translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .clinica-bento-img,
+    .clinica-bento-expand {
+      transition: none;
+    }
+    .clinica-bento-dialog[open] {
+      animation: none;
+    }
+  }
+</style>
+
+<script is:inline define:vars={{ photos: clinica.consultorio.photos }}>
+  (function () {
+    const root = document.querySelector('[data-clinica-bento]');
+    if (!root) return;
+
+    const dialog = root.querySelector('[data-bento-dialog]');
+    const dialogImg = root.querySelector('[data-dialog-img]');
+    const dialogTag = root.querySelector('[data-dialog-tag]');
+    const dialogTitle = root.querySelector('[data-dialog-title]');
+    const dialogCaption = root.querySelector('[data-dialog-caption]');
+    const dialogCounter = root.querySelector('[data-dialog-counter]');
+    const closeBtn = root.querySelector('[data-dialog-close]');
+    const prevBtn = root.querySelector('[data-dialog-prev]');
+    const nextBtn = root.querySelector('[data-dialog-next]');
+
+    if (!dialog || !dialogImg || !dialogTag || !dialogTitle || !dialogCaption || !dialogCounter) {
+      return;
+    }
+
+    let activeIdx = 0;
+
+    function renderDialog(idx) {
+      activeIdx = (idx + photos.length) % photos.length;
+      const p = photos[activeIdx];
+      dialogImg.src = p.src;
+      dialogImg.alt = p.alt;
+      dialogTag.textContent = p.tag;
+      dialogTitle.textContent = p.title;
+      dialogCaption.textContent = p.caption;
+      dialogCounter.textContent = `${activeIdx + 1} / ${photos.length}`;
+    }
+
+    root.querySelectorAll('[data-bento-open]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-bento-open') || '0', 10);
+        renderDialog(idx);
+        dialog.showModal();
+      });
+    });
+
+    closeBtn?.addEventListener('click', () => dialog.close());
+    prevBtn?.addEventListener('click', () => renderDialog(activeIdx - 1));
+    nextBtn?.addEventListener('click', () => renderDialog(activeIdx + 1));
+
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') renderDialog(activeIdx - 1);
+      else if (e.key === 'ArrowRight') renderDialog(activeIdx + 1);
+    });
+  })();
+</script>
