@@ -156,7 +156,59 @@
     },
     "consultorio": {
       "title": "O Consultório",
-      "description": "Equipado com bioimpedância de última geração e avaliação antropométrica completa. Tudo para que cada número da sua evolução seja preciso e confiável."
+      "description": "Equipado com bioimpedância de última geração e avaliação antropométrica completa. Tudo para que cada número da sua evolução seja preciso e confiável.",
+      "zoomHint": "Clique na foto para ampliar",
+      "expandLabel": "Ampliar",
+      "photos": [
+        {
+          "id": "transformacao-50kg",
+          "src": "/images/antes-e-depois-50kg.jpg",
+          "alt": "Transformação de paciente de 160 kg para 110 kg, redução de 50 kg com acompanhamento nutricional",
+          "tag": "Transformação real",
+          "metric": "-50 kg",
+          "title": "De 160 kg para 110 kg com acompanhamento contínuo",
+          "caption": "Redução de 50 kg construída com plano alimentar ajustado à rotina, sem dietas extremas e com ganho de saúde.",
+          "width": 1024,
+          "height": 966,
+          "objectPosition": "center center"
+        },
+        {
+          "id": "atendimento-paciente",
+          "src": "/images/atendimento-paciente.jpg",
+          "alt": "Atendimento presencial na Clínica Ventura com o nutricionista Dhiego Ventura",
+          "tag": "Atendimento",
+          "metric": "Presencial",
+          "title": "Acompanhamento próximo em consulta",
+          "caption": "Cada retorno revisa sua rotina, exames e metas para manter o plano realista do início ao fim.",
+          "width": 914,
+          "height": 1024,
+          "objectPosition": "center top"
+        },
+        {
+          "id": "atendimento-avaliacao",
+          "src": "/images/atendimento-avaliacao.jpg",
+          "alt": "Avaliação de composição corporal com bioimpedância na Clínica Ventura",
+          "tag": "Bioimpedância",
+          "metric": "Precisão",
+          "title": "Avaliação completa de composição corporal",
+          "caption": "Medição de massa magra e gordura corporal para acompanhar resultados reais além do peso na balança.",
+          "width": 576,
+          "height": 1024,
+          "objectPosition": "center 25%"
+        },
+        {
+          "id": "antes-e-depois",
+          "src": "/images/antes-e-depois.jpg",
+          "alt": "Resultado antes e depois de acompanhamento nutricional na Clínica Ventura",
+          "tag": "Resultado",
+          "metric": "Antes e depois",
+          "title": "Evolução sustentável e autoestima",
+          "caption": "Mudança de composição corporal consolidada com ajustes quinzenais e suporte constante.",
+          "width": 472,
+          "height": 1024,
+          "objectPosition": "center 35%"
+        }
+      ]
     }
   },
   "footer": {
